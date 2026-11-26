@@ -10,6 +10,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class StudentController {
@@ -64,9 +65,8 @@ public class StudentController {
     }
 
     @GetMapping("/api/getStudentById/{id}")
-    public List<Student> getStudentById(@PathVariable int id) {
-        List<Student> list = studentService.getStudentById(id);
-        return list;
+    public Optional<Student> getStudentById(@PathVariable int id) {
+        return studentService.getStudentById(id);
     }
 
     @GetMapping("/api/getStudentByName/{name}")
@@ -76,9 +76,8 @@ public class StudentController {
     }
 
     @GetMapping("/api/getStudentByEmail/{email}")
-    public List<Student> getStudentByEmail(@PathVariable String email) {
-        List<Student> list = studentService.getStudentByEmail(email);
-        return list;
+    public Optional<Student> getStudentByEmail(@PathVariable String email) {
+        return studentService.getStudentByEmail(email);
     }
 
 }

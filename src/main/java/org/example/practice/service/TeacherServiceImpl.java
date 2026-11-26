@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TeacherServiceImpl implements TeacherService {
@@ -58,10 +59,8 @@ public class TeacherServiceImpl implements TeacherService {
         }
     }
 
-    @Override
-    public List<Teacher> getTeacherById(long id) {
-        List<Teacher> list = teacherRepository.findAll();
-        return list;
+    public Optional<Teacher> getTeacherById(long id) {
+        return teacherRepository.findById((int)id);
     }
 
     @Override
@@ -71,13 +70,18 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
-    public List<Teacher> getTeacherByEmail(String email) {
-        List<Teacher> list = teacherRepository.findByEmail(email);
+    public Optional<Teacher> getTeacherByEmail(String email) {
+        return teacherRepository.findByEmail(email);
+    }
+
+    @Override
+    public Optional<Teacher> getTeacherByPhone(String phone) {
+        return teacherRepository.findByPhone(phone);
+    }
+
+    public List<Teacher> getTeacherBySubject(String subject) {
+        List<Teacher> list =  teacherRepository.findBySubject(subject);
         return list;
     }
 
-    public List<Teacher> getTeacherByPhone(String phone) {
-        List<Teacher> list =  teacherRepository.findByPhone(phone);
-        return list;
-    }
 }

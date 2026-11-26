@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -57,9 +58,8 @@ public class StudentServiceImpl implements StudentService {
 
     }
 
-    public List<Student> getStudentById(long id) {
-        List<Student> list = studentRepository.findAll();
-        return list;
+    public Optional<Student> getStudentById(long id) {
+        return studentRepository.findById((int)id);
     }
 
     public List<Student> getStudentByName(String name) {
@@ -67,9 +67,8 @@ public class StudentServiceImpl implements StudentService {
         return list;
     }
 
-    public List<Student> getStudentByEmail(String email) {
-        List<Student> list = studentRepository.findByEmail(email);
-        return list;
+    public Optional<Student> getStudentByEmail(String email) {
+        return studentRepository.findByEmail(email);
     }
 
 }

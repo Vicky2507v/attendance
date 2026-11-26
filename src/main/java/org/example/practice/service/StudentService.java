@@ -3,6 +3,7 @@ package org.example.practice.service;
 import org.example.practice.Entity.Student;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface StudentService {
 
@@ -10,8 +11,8 @@ public interface StudentService {
     boolean deleteStudent(long id);
     List<Student> getAllStudent();
     boolean updateStudent(int id, String email);
-    List<Student> getStudentById(long id);
+    Optional<Student> getStudentById(long id);
     List<Student> getStudentByName(String name);
-    List<Student> getStudentByEmail(String email);
+    Optional<Student> getStudentByEmail(String email);
 
 }

@@ -11,6 +11,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class TeacherController {
@@ -65,20 +66,29 @@ public class TeacherController {
     }
 
     @GetMapping("/api/getTeacherById/{id}")
-    public List<Teacher> getTeacherById(@PathVariable int id) {
-        List<Teacher> list = teacherService.getTeacherById(id);
-        return list;
+    public Optional<Teacher> getTeacherById(@PathVariable Integer id) {
+        return teacherRepository.findById(id);
     }
 
-    @GetMapping("/api/getStudentByName/{name}")
+    @GetMapping("/api/getTeacherByName/{name}")
     public List<Teacher> getTeacherByName(@PathVariable String name) {
         List<Teacher> list = teacherService.getTeacherByName(name);
         return list;
     }
 
     @GetMapping("/api/getTeacherByEmail/{email}")
-    public List<Teacher> getTeacherByEmail(@PathVariable String email) {
-        List<Teacher> list = teacherService.getTeacherByEmail(email);
+    public Optional<Teacher> getTeacherByEmail(@PathVariable String email) {
+        return teacherRepository.findByEmail(email);
+    }
+
+    @GetMapping("/api/getTeacherByPhone/{phone}")
+    public Optional<Teacher> getTeacherByPhone(@PathVariable String phone) {
+        return teacherRepository.findByPhone(phone);
+    }
+
+    @GetMapping("/api/getTeacherBySubject/{subject}")
+    public List<Teacher> getTeacherBySubject(@PathVariable String subject) {
+        List<Teacher> list = teacherService.getTeacherBySubject(subject);
         return list;
     }
 
