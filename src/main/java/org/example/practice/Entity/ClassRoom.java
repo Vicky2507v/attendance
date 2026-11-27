@@ -2,6 +2,9 @@ package org.example.practice.Entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Table(name = "classroom")
 @Entity
 public class ClassRoom {
@@ -19,6 +22,9 @@ public class ClassRoom {
     @ManyToOne
     @JoinColumn(name = "teacher_id", nullable = false)
     private Teacher teacher;
+
+    @OneToMany(mappedBy = "classRoom")
+    private List<Student> students = new ArrayList<>();
 
     public int getId() {
         return id;

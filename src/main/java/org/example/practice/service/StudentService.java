@@ -14,5 +14,6 @@ public interface StudentService {
     Optional<Student> getStudentById(long id);
     List<Student> getStudentByName(String name);
     Optional<Student> getStudentByEmail(String email);
+    List<Student> getStudentsByClass(int classRoomId);
 
 }

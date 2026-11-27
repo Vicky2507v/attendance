@@ -16,6 +16,9 @@ public class Student {
     private String email;
     @Column
     private String password;
+    @ManyToOne
+    @JoinColumn(name="class_id")
+    private ClassRoom classRoom;
 
     public Long getId() {
         return id;
@@ -47,5 +50,13 @@ public class Student {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public ClassRoom getClassRoom() {
+        return classRoom;
+    }
+
+    public void setClassRoom(ClassRoom classRoom) {
+        this.classRoom = classRoom;
     }
 }

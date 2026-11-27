@@ -1,6 +1,8 @@
 package org.example.practice.service;
 
+import org.example.practice.Entity.ClassRoom;
 import org.example.practice.Entity.Student;
+import org.example.practice.repository.ClassRoomRepository;
 import org.example.practice.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,9 @@ public class StudentServiceImpl implements StudentService {
     @Autowired
     private StudentRepository studentRepository;
 
+    @Autowired
+    private ClassRoomRepository classRoomRepository;
+
     @Override
     public boolean addStudent(Student student) {
 
@@ -26,7 +31,7 @@ public class StudentServiceImpl implements StudentService {
         }
     }
 
-    public boolean deleteStudent(@PathVariable long id) {
+    public boolean deleteStudent(long id) {
 
         if(studentRepository.existsById((int) id)) {
             studentRepository.deleteById((int) id);
@@ -69,6 +74,13 @@ public class StudentServiceImpl implements StudentService {
 
     public Optional<Student> getStudentByEmail(String email) {
         return studentRepository.findByEmail(email);
+    }
+
+    public List<Student> getStudentsByClass(int classId) {
+        if(!classRoomRepository.existsById(classId)) {
+            throw new RuntimeException("Class room not found");
+        }
+        return studentRepository.findByClassRoom_Id(classId);
     }
 
 }
