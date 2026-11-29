@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8787/api/auth/verify-otp
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\" : \"kane@yopmail.com\",\r
+
+    \    \"otp\" : \"017063\"\r
+
+    }"
+order: 4000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8585/updateMemberByName/David%20Roy
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\" : \"david.roy@yopmail.com\"\r
+
+    }"
+order: 21000

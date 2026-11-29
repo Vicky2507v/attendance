@@ -1,0 +1,12 @@
+$kind: http-request
+name: https://api.dev.pryvasee.ai/scheduler/api/subscription/add-monthly-credits-org
+url: https://api.dev.pryvasee.ai/scheduler/api/subscription/add-monthly-credits-org
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"currentDate\": \"2038-02-06 09:38:11.000Z\"\r
+
+    }"
+order: 1000

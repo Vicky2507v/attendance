@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8787/api/auth/forgot-password
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"kane@yopmail.com\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0mfz}}"
+order: 3000

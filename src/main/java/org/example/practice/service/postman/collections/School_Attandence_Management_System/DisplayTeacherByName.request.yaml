@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/getTeacherByName/andrew Ray
+method: GET
+order: 24000

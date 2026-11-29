@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8585/updateByPhone/8321362026
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"phone\" : \"9087654321\"\r
+
+    }"
+order: 23000

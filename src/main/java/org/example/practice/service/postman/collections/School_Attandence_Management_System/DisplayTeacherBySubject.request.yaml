@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/getTeacherBySubject/sanskrit
+method: GET
+order: 26000

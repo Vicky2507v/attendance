@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8888/api/attendance/mark
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"studentId\" : 1,\r
+
+    \    \"teacherId\" : 1,\r
+
+    \    \"attendanceDate\" : \"2026-11-29\",\r
+
+    \    \"status\" : \"PRESENT\"\r
+
+    }"
+order: 24000

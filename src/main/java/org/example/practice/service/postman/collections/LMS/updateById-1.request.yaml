@@ -1,0 +1,12 @@
+$kind: http-request
+name: updateById
+url: http://localhost:8585/updateMemberById/-100
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"phone\" : \"8321362026\"\r
+
+    }"
+order: 20000

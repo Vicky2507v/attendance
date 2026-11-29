@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8989/getAllEmployee
+method: GET
+order: 2000

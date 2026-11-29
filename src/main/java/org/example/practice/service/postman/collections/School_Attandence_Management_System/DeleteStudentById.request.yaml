@@ -1,0 +1,5 @@
+$kind: http-request
+description: Removes a specific student record from the system using their unique ID. Sends a DELETE request to `/delete/{id}` where the student's ID is passed as a path parameter. This action permanently deletes the student's data.
+url: http://localhost:8282/delete/140
+method: DELETE
+order: 4000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8282/attendance/student/30/range?startDate=2026-10-01&endDate=2026-10-06
+method: GET
+queryParams:
+  startDate: 2026-10-01
+  endDate: 2026-10-06
+order: 34000

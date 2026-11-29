@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/borrow/getCurrentlyReturnedBook
+method: GET
+order: 31000

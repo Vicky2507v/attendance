@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8787/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"will@yopmail.com\",\r
+
+    \    \"password\": \"Will@123\"\r
+
+    }"
+auth:
+  type: bearer
+order: 2000

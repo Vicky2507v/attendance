@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8585/borrow/history?page=0&size=5&sortBy=issueDate&direction=asc
+method: GET
+queryParams:
+  page: "0"
+  size: "5"
+  sortBy: issueDate
+  direction: asc
+order: 33000

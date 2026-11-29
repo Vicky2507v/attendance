@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8282/addSubject
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"subjectName\" : \"Java\"\r
+
+    }"
+order: 13000

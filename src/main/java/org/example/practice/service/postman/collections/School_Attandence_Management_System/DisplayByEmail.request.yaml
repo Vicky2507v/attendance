@@ -1,0 +1,5 @@
+$kind: http-request
+description: Retrieves a student's record using their registered email address. Sends a GET request to `/displayByEmail/{email}` with the email as a path parameter. Useful for identifying a student when their email is the only available identifier.
+url: http://localhost:8282/displayByEmail/bob
+method: GET
+order: 9000

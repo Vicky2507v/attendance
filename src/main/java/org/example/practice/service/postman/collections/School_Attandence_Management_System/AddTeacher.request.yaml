@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8282/addTeacher
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"Kenny\",\r
+
+    \    \"email\" : \"kenny@yopmail.com\",\r
+
+    \    \"subject\" : \"Judo\",\r
+
+    \    \"phoneNo\" : \"6341259870\"\r
+
+    }"
+order: 19000

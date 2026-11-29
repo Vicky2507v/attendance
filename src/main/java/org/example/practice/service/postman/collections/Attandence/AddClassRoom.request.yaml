@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8888/api/createClass
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"className\": \"7\",\r
+
+    \    \"sectionName\": \"Z\",\r
+
+    \    \"teacher\": {\r
+
+    \        \"id\": 3\r
+
+    \    }\r
+
+    }"
+order: 16000

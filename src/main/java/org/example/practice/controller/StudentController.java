@@ -22,11 +22,11 @@ public class StudentController {
     private StudentService studentService;
 
     @PostMapping("/api/addStudent")
-    public ResponseEntity<String> createStudent(@RequestBody Student student) {
+    public ResponseEntity<String> createStudent(@RequestBody Student student, @RequestParam int classId) {
 
-        boolean savedStudent = studentService.addStudent(student);
+        boolean savedStudent = studentService.addStudent(student, classId);
 
-        if(savedStudent==true) {
+        if(savedStudent) {
             return new ResponseEntity<>("Student added successfully", HttpStatus.OK);
         } else {
             return new ResponseEntity<>("Student not added", HttpStatus.BAD_REQUEST);

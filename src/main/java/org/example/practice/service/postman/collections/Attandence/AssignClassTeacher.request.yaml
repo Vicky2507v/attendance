@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/classId:/1/teacherId:/1
+method: PUT
+order: 22000

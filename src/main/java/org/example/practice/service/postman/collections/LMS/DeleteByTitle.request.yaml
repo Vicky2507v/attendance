@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/deleteByTitle/The%20Silent%20Forest
+method: DELETE
+order: 7000

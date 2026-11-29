@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8585/borrow/returnBook/1
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "title": "Game Of Thrones",
+        "author": "R.R. Martin",
+        "category": "Frictional Stroty",
+        "totalCopies": 500,
+        "availableCopies": 350
+    }
+order: 26000

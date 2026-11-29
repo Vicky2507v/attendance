@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8484/updateAccount/5
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"name\": \"Tony\"\r\n}"
+order: 8000

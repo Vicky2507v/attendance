@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8585/borrow/issueBook?memberId=04&bookId=16
+method: POST
+queryParams:
+  memberId: "04"
+  bookId: "16"
+body:
+  type: json
+  content: |-
+    {
+        "title": "Game Of Thrones",
+        "author": "R.R. Martin",
+        "category": "Frictional Stroty",
+        "totalCopies": 500,
+        "availableCopies": 350
+    }
+order: 25000

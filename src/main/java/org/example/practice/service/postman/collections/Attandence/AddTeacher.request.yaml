@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8888/api/addTeacher
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Peter\",\r
+
+    \    \"email\": \"peter@yopmail.com\",\r
+
+    \    \"phone\": \"6688746192\",\r
+
+    \    \"subject\" : \"Social Sciense\",\r
+
+    \    \"experience\" : 5\r
+
+    }   "
+order: 7000

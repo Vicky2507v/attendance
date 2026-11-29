@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8787/addExepnse
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "expenditureAmount" : "1000",
+        "expenditureReason" : "Chocolate",
+        "expenditureDate" : "2026-03-13",
+        "expenditureCategory" : "House hold",
+        "paymentMode" : "UPI"
+    }
+order: 1000

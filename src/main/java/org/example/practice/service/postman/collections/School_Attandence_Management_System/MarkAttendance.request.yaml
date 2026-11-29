@@ -1,0 +1,107 @@
+$kind: http-request
+url: http://localhost:8282/attendance/mark
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"classId\": 18,\r
+
+    \    \"teacherId\": 8,\r
+
+    \    \"date\": \"2026-10-08\",\r
+
+    \    \"attendance\": [\r
+
+    \        {\r
+
+    \            \"studentId\": 30,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 32,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 33,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 34,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 35,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 36,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 37,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 38,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 40,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 41,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"studentId\": 42,\r
+
+    \            \"status\": \"ABSENT\"\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 27000

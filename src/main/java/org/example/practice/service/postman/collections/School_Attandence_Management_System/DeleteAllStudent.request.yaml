@@ -1,0 +1,5 @@
+$kind: http-request
+description: Deletes all student records from the system in a single operation. Sends a DELETE request to `/deleteAll` with no parameters. Use with caution, as this will permanently remove every student entry from the database.
+url: http://localhost:8282/deleteAll
+method: DELETE
+order: 5000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8585/updateByEmail/alice.johnson@example.com
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"Alice Johnson\"\r
+
+    }"
+order: 22000

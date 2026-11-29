@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/getStudentByEmail/john.doe@yopmail.com
+method: GET
+order: 6000

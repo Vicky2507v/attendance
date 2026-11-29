@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8989/deleteById/6
+method: DELETE
+order: 5000

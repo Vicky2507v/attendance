@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8585/getAllMember
+method: GET
+body:
+  type: json
+  content: ""
+order: 14000

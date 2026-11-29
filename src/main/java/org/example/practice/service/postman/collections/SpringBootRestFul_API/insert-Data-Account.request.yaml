@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8484/addAccount
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"Will\",\r
+
+    \    \"balance\" : 12345,\r
+
+    \    \"address\" : \"Bhutan\"\r
+
+    }"
+order: 6000

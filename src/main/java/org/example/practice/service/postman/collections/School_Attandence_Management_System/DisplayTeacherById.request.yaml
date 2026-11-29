@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/getTeacherById/200
+method: GET
+order: 21000

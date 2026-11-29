@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/getClassRoomBySectionName/A
+method: GET
+order: 21000

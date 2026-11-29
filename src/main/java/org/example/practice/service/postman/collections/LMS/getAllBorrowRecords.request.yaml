@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/borrow/allBorrowRecords
+method: GET
+order: 27000

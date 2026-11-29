@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8787/allExpense
+method: GET
+body:
+  type: json
+  content: ""
+order: 2000

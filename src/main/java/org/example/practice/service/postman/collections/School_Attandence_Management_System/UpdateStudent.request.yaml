@@ -1,0 +1,8 @@
+$kind: http-request
+description: Updates the details of an existing student identified by their ID. Sends a PUT request to `/updateStudents/{id}` with a JSON body containing the fields to be modified (e.g., `email`). Only the provided fields will be updated.
+url: http://localhost:8282/updateStudents/9
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"email\" : \"\"\r\n}"
+order: 3000

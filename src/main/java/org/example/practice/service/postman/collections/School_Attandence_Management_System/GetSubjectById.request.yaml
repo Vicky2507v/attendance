@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/getSubjectById/2
+method: GET
+order: 15000

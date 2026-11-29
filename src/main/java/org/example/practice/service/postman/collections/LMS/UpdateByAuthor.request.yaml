@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8585/updateByAuthor/Arthur%20Pendelton
+method: PUT
+body:
+  type: json
+  content: |
+    {
+        "id": 12,
+        "title": "The Last Kingdom",
+        "category": "victory",
+        "totalCopies": 500,
+        "availableCopies": 420
+    }
+order: 11000

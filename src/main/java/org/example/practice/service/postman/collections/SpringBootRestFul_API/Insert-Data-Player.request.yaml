@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8383/player
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"joy\",\r
+
+    \    \"email\" : \"joy@yopmail.com\",\r
+
+    \    \"password\" : \"joy123\" \r
+
+    }"
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: Registers a new student in the system. Sends a POST request to `/addStudent` with a JSON body containing the student's `name`, `rollNo`, `email`, and `classSection`. Use this endpoint to enroll a student into the attendance management system.
+url: http://localhost:8282/addStudent
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"John Wick\",\r
+
+    \    \"rollNo\" : 14,\r
+
+    \    \"email\" : \"johnwick@yopmail.com\",\r
+
+    \    \"schoolClass\" : \"1\"\r
+
+    }"
+order: 1000

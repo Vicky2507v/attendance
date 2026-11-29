@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8282/createClass
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"className\" : \"12th\",\r
+
+    \    \"classSection\" : \"C\"\r
+
+    }"
+order: 10000

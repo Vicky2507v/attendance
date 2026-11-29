@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8585/books
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "title": "God of Rings",
+        "author": "K.Georgy",
+        "category": "Frictional Stroty",
+        "totalCopies": 100,
+        "availableCopies": 50
+    }
+order: 1000

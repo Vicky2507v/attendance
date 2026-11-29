@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8383/displayPlayer/1
+method: GET
+order: 3000

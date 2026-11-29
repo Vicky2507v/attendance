@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/attendance/history/30
+method: GET
+order: 31000

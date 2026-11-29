@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8787/total
+method: GET
+order: 8000

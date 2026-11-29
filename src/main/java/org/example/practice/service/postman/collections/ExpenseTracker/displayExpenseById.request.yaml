@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8787/getExpense/20
+method: GET
+order: 3000

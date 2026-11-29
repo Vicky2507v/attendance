@@ -21,14 +21,23 @@ public class StudentServiceImpl implements StudentService {
     private ClassRoomRepository classRoomRepository;
 
     @Override
-    public boolean addStudent(Student student) {
+    public boolean addStudent(Student student, int classId) {
 
         if(student.getEmail()==null || student.getPassword()==null || student.getName()==null) {
             return false;
-        } else {
-            studentRepository.save(student);
-            return true;
         }
+        // Find the classroom using classId
+        ClassRoom classRoom = classRoomRepository.findById(classId)
+                .orElseThrow(() ->
+                        new RuntimeException("ClassRoom not found"));
+
+        // Assign classroom to student
+        student.setClassRoom(classRoom);
+
+        // Save student
+        studentRepository.save(student);
+
+        return true;
     }
 
     public boolean deleteStudent(long id) {

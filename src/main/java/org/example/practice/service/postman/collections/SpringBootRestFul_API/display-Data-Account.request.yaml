@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8484/getAllAccount
+method: GET
+order: 10000

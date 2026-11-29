@@ -20,7 +20,7 @@ public class ClassRoom {
     private String sectionName; // A,B,C
 
     @ManyToOne
-    @JoinColumn(name = "teacher_id", nullable = false)
+    @JoinColumn(name = "teacher_id")
     private Teacher teacher;
 
     @OneToMany(mappedBy = "classRoom")

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/getBooksByTitle/Kid's%20Story
+method: GET
+order: 2000

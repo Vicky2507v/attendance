@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8585/addMember
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": "Kane",
+        "email": "kane@yopmail.com",
+        "phone": "7921-55177"
+    }
+order: 12000

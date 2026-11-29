@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8585/getMemberByName/Rahul%20sharma
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Mastering JavaScript\",\r
+
+    \    \"author\": \"Linus Chen\",\r
+
+    \    \"category\": \"technology\",\r
+
+    \    \"totalCopies\": 650,\r
+
+    \    \"availableCopies\": 180\r
+
+    }"
+order: 15000

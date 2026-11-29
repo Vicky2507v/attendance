@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8585/updateByTitle/The%20Last%20Kingdom
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": 12,\r
+
+    \    \"author\": \"Arthur Pendelton\",\r
+
+    \    \"category\": \"victory\",\r
+
+    \    \"totalCopies\": 1000,\r
+
+    \    \"availableCopies\": 420\r
+
+    }"
+order: 10000

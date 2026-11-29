@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8989/addEmployee
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\" : \"Tonny\",\r
+
+    \    \"age\" : 18,\r
+
+    \    \"department\" : \"Chemical\",\r
+
+    \    \"salary\" : 15000\r
+
+    }   \r\n"
+order: 1000

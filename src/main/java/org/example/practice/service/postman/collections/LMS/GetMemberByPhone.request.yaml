@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/getMemberByPhone/8321361078
+method: GET
+order: 17000

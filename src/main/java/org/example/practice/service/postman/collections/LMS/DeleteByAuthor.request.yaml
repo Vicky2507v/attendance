@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8585/deleteByAuthor/Clara%20Oswald
+method: DELETE
+order: 8000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8383/player/9
+method: DELETE
+order: 5000

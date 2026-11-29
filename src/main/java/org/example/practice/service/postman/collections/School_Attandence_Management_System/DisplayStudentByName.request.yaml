@@ -1,0 +1,5 @@
+$kind: http-request
+description: Searches for and retrieves students matching a given name. Sends a GET request to `/displayByName/{name}` where the student's name is passed as a path parameter. Useful for looking up students when only the name is known.
+url: http://localhost:8282/displayByName/
+method: GET
+order: 7000

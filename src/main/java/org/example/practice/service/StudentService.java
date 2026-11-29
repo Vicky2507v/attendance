@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface StudentService {
 
-    boolean addStudent(Student student);
+    boolean addStudent(Student student, int classId);
     boolean deleteStudent(long id);
     List<Student> getAllStudent();
     boolean updateStudent(int id, String email);

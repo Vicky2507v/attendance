@@ -1,0 +1,16 @@
+workspace:
+  id: 658f33c0-373a-45b0-a796-e2b86a28923e
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Attandence: 48053591-18ed7fa6-8189-4910-b822-500c2dfd9fcf
+    ../postman/collections/PryvaseeAI: 48053591-2a73334f-b46e-4f8c-8a9d-985832bbae58
+    ../postman/collections/Authenticator: 48053591-b5e03263-00e3-4855-bd7a-942ad03a4d56
+    ../postman/collections/LMS: 48053591-47aff7f8-9b43-41af-8c9a-9fc687e9a59d
+    ../postman/collections/School_Attandence_Management_System: 48053591-75d5e341-284b-4dc2-a802-41a1e9d76e30
+    ../postman/collections/Employee: 48053591-7a74cb84-14d6-40f5-b266-8965c1c02a78
+    ../postman/collections/ExpenseTracker: 48053591-c0788cb4-97b7-4074-b4cd-73f90a7b9023
+    ../postman/collections/SpringBootRestFul_API: 48053591-865bc51b-0983-435a-8bfa-13ec08989e19
+  globals:
+    ../postman/globals/workspace.globals.yaml: b3cc216e-61fe-40e9-81c9-507361fb1bb7

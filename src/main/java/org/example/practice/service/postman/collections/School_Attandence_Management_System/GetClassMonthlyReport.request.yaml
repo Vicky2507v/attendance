@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8282/attendance/class/monthly/18?month=11&year=2026
+method: GET
+queryParams:
+  month: "11"
+  year: "2026"
+order: 33000

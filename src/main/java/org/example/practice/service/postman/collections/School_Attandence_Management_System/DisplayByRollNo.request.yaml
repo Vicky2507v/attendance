@@ -1,0 +1,5 @@
+$kind: http-request
+description: Fetches student information based on their roll number. Sends a GET request to `/displayByRollNo/{rollNo}` with the roll number as a path parameter. Use this to quickly look up a student's record using their assigned roll number.
+url: http://localhost:8282/displayByRollNo/101
+method: GET
+order: 8000

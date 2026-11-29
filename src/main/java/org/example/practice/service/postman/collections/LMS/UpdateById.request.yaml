@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8585/updateById/16
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"totalCopies\": 650,\r
+
+    \    \"availableCopies\": 180\r
+
+    }"
+order: 9000

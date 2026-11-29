@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/deleteAllSubject
+method: DELETE
+order: 18000

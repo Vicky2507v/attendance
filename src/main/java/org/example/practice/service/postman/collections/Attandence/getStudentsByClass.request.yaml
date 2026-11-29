@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/classes:/1/students
+method: GET
+order: 23000

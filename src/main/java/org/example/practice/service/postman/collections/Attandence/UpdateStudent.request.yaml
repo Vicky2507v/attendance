@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8888/api/updateStudent/4
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\" : \"henry@yopmail.com\"\r
+
+    }"
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8888/api/addStudent
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": "Sweety",
+        "email": "sweety@yopmail.com",
+        "password": "Sweety@123",
+        "class_id":  {
+            "id" : 1
+        }
+    }
+order: 1000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8484/getAccountById/5
+method: GET
+body:
+  type: json
+  content: ""
+order: 9000

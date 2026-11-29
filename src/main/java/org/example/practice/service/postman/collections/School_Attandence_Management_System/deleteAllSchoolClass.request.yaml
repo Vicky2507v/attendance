@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/deleteAllSchoolClass
+method: DELETE
+order: 11000

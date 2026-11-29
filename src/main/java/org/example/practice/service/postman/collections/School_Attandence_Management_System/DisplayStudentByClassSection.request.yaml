@@ -1,0 +1,8 @@
+$kind: http-request
+description: Retrieves all students belonging to a specific class section. Sends a GET request to `/displayByClassSection/{section}` where the section identifier (e.g., `a`) is passed as a path parameter. Useful for filtering students by their assigned class.
+url: http://localhost:8282/displayByClassSection/a
+method: GET
+body:
+  type: json
+  content: ""
+order: 6000

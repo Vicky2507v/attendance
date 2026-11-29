@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8585/updateMemberById/9
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\" : \"priya.shah@yopmail.com\"\r
+
+    }"
+order: 24000

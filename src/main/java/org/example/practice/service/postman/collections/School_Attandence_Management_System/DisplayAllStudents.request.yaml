@@ -1,0 +1,5 @@
+$kind: http-request
+description: Fetches a list of all students currently enrolled in the system. Sends a GET request to `/getAllStudents` with no parameters required. Use this endpoint to get a complete overview of every registered student.
+url: http://localhost:8282/getAllStudents
+method: GET
+order: 2000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8282/getTeacherByEmail/jacob@yopmail.com
+method: GET
+order: 25000

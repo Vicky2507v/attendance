@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8989/updateEmployee/5
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"salary\" : 50000 \r\n}"
+order: 4000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8282/updateSubject/2
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"subjectName\" : \"Big Data\"\r
+
+    }"
+order: 16000

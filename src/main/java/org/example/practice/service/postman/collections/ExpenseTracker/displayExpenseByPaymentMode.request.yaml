@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8787/displayPaymentMode/cash
+method: GET
+order: 6000

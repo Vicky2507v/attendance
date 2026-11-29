@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8383/updatePlayer/5
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"password\" : \"kane123\"\r
+
+    }"
+order: 4000
