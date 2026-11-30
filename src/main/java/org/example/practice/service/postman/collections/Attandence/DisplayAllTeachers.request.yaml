@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/getAllTeacher
+method: GET
+order: 13970

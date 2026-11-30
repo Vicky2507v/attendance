@@ -6,7 +6,6 @@ import org.example.practice.repository.ClassRoomRepository;
 import org.example.practice.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,11 +20,12 @@ public class StudentServiceImpl implements StudentService {
     private ClassRoomRepository classRoomRepository;
 
     @Override
-    public boolean addStudent(Student student, int classId) {
+    public boolean addStudent(Student student) {
 
         if(student.getEmail()==null || student.getPassword()==null || student.getName()==null) {
             return false;
         }
+        int classId = student.getClassRoom().getId();
         // Find the classroom using classId
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() ->

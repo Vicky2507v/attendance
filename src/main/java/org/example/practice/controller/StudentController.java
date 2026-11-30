@@ -1,5 +1,6 @@
 package org.example.practice.controller;
 
+import org.example.practice.Entity.ClassRoom;
 import org.example.practice.Entity.Student;
 import org.example.practice.repository.StudentRepository;
 import org.example.practice.service.StudentService;
@@ -22,9 +23,12 @@ public class StudentController {
     private StudentService studentService;
 
     @PostMapping("/api/addStudent")
-    public ResponseEntity<String> createStudent(@RequestBody Student student, @RequestParam int classId) {
+    public ResponseEntity<String> createStudent(@RequestBody Student student) {
 
-        boolean savedStudent = studentService.addStudent(student, classId);
+//        ClassRoom classRoom = new ClassRoom();
+//        int classId = classRoom.getId();
+
+        boolean savedStudent = studentService.addStudent(student);
 
         if(savedStudent) {
             return new ResponseEntity<>("Student added successfully", HttpStatus.OK);
