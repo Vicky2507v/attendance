@@ -1,12 +1,6 @@
----- Need to create for Attendance Management - Core of Project ----
-
-- "createAttendance-done, addStudent facing issue
-
-1. markAttendance() -- Done
-2. updateAttendance() -- 
-3. getAttendanceById()
-4. getAllAttendance()
-5. getAttendanceByStudent()
-6. getAttendanceByDate()
-7. getAttendanceByClass()
-8. deleteAttendance()
+-- Below methods are pending --
+1. getTotalPresentDaysByStudent()
+2. getTotalAbsentDaysByStudent()
+3. getAttendancePercentageByStudent()
+4. getMonthlyAttendanceReport()
+5. getClassAttendanceReport()

@@ -2,6 +2,7 @@ package org.example.practice.repository;
 
 
 import org.example.practice.Entity.Attendance;
+import org.example.practice.Entity.AttendanceStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
@@ -16,5 +17,7 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     List<Attendance> findByStudent_ClassRoom_Id(int classRoomId);
 
     boolean existsByStudent_IdAndAttendanceDate(Integer studentId, LocalDate attendanceDate);
+
+    List<Attendance> findPresentDay(AttendanceStatus status);
 
 }
