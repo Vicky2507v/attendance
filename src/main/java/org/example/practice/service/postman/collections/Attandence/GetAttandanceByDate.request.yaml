@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8888/api/attendance/date?date=2026-11-25
+method: GET
+queryParams:
+  date: 2026-11-25
+order: 29000

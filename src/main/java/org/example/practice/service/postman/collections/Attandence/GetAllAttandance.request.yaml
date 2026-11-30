@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/attendance/all
+method: GET
+order: 27000

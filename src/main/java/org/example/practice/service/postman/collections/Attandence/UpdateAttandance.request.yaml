@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8888/api/attendance/update/13
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"status\" : \"PRESENT\"\r
+
+    }"
+order: 25000

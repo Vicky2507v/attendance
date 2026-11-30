@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/attendance/1
+method: DELETE
+order: 31000

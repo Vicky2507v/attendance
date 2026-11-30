@@ -5,11 +5,11 @@ body:
   type: json
   content: |-
     {
-        "name": "Mitchell",
-        "email": "mitchell@yopmail.com",
-        "password": "Mitchell@123",
+        "name": "Martin",
+        "email": "martin@yopmail.com",
+        "password": "Martin@123",
         "classRoom":  {
-            "id" : 1
+            "id" : 2
         }
     }
 order: 1000
