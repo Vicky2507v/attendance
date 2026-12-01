@@ -5,9 +5,9 @@ body:
   type: json
   content: "{\r
 
-    \    \"email\": \"james@gmail.com\",\r
+    \    \"email\": \"stuart@gmail.com\",\r
 
-    \    \"password\": \"James@123\",\r
+    \    \"password\": \"Stuart@123\",\r
 
     \    \"role\": \"STUDENT\"\r
 

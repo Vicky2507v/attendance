@@ -1,6 +1,2 @@
--- Below methods are pending --
-1. getTotalPresentDaysByStudent()
-2. getTotalAbsentDaysByStudent()
-3. getAttendancePercentageByStudent()
-4. getMonthlyAttendanceReport()
-5. getClassAttendanceReport()
+-- JWT Token issue --
+- openssl rand -base64 32 is not giving output
