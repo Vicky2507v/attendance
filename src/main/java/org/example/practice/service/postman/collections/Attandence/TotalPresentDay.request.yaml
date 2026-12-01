@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/reports/attendance/student/9/present-days
+method: GET
+order: 32000

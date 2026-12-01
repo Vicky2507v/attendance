@@ -17,5 +17,5 @@ public interface AttendanceService {
     List<Attendance> getAttendanceByDate(LocalDate date);
     List<Attendance> getAttendanceByClass(int classRoomId);
     void deleteAttendance(Long id);
-    List<Attendance> getTotalPresentDaysByStudent();
+
 }

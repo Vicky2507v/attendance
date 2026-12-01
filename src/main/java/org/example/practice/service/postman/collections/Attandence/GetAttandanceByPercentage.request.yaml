@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8888/api/reports/attendance/student/10/percentage
+method: GET
+order: 34000

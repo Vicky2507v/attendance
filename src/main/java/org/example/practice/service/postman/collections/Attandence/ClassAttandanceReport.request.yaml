@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8888/api/reports/attendance/class/1?year=2026&month=11
+method: GET
+queryParams:
+  year: "2026"
+  month: "11"
+order: 36000

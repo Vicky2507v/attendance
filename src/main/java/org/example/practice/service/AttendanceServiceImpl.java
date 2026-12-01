@@ -129,9 +129,4 @@ public class AttendanceServiceImpl implements AttendanceService {
         attendanceRepository.delete(attendance);
     }
 
-    public List<Attendance> getTotalPresentDaysByStudent() {
-
-        attendanceRepository.findPresentDay();
-
-    }
 }
