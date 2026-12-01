@@ -59,7 +59,6 @@ public class AttendanceReportController {
         );
     }
 
-
     // 5. CLASS ATTENDANCE REPORT
     @GetMapping("/class/{classRoomId}")
     public ResponseEntity<List<StudentAttendanceReport>> getClassAttendanceReport(
