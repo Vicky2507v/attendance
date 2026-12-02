@@ -2,10 +2,14 @@ package org.example.practice.service;
 
 import org.example.practice.Entity.ClassRoom;
 import org.example.practice.Entity.Student;
+import org.example.practice.exception.DuplicateResourceException;
+import org.example.practice.exception.ResourceNotFoundException;
 import org.example.practice.repository.ClassRoomRepository;
 import org.example.practice.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,75 +23,98 @@ public class StudentServiceImpl implements StudentService {
     @Autowired
     private ClassRoomRepository classRoomRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Override
+    @Transactional
     public boolean addStudent(Student student) {
 
-        if(student.getEmail()==null || student.getPassword()==null || student.getName()==null) {
-            return false;
+        if (student == null || student.getEmail() == null || student.getPassword() == null || student.getName() == null) {
+            throw new IllegalArgumentException("Student name, email, and password are required");
+        }
+        String normalizedEmail = student.getEmail().trim();
+        if (studentRepository.existsByEmail(normalizedEmail)) {
+            throw new DuplicateResourceException("Student email already exists: " + normalizedEmail);
+        }
+        if (student.getClassRoom() == null) {
+            throw new IllegalArgumentException("ClassRoom is required");
         }
         int classId = student.getClassRoom().getId();
-        // Find the classroom using classId
         ClassRoom classRoom = classRoomRepository.findById(classId)
                 .orElseThrow(() ->
-                        new RuntimeException("ClassRoom not found"));
+                        new ResourceNotFoundException("ClassRoom not found with id: " + classId));
 
-        // Assign classroom to student
         student.setClassRoom(classRoom);
+        student.setEmail(normalizedEmail);
+        student.setName(student.getName().trim());
+        student.setPassword(passwordEncoder.encode(student.getPassword()));
 
-        // Save student
         studentRepository.save(student);
-
         return true;
     }
 
+    @Override
+    @Transactional
     public boolean deleteStudent(long id) {
 
-        if(studentRepository.existsById((int) id)) {
-            studentRepository.deleteById((int) id);
-            System.out.println("Student deleted successfully");
-            return true;
-        } else {
-            System.out.println("Student not found");
-            return false;
+        if (!studentRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Student not found with id: " + id);
         }
+        studentRepository.deleteById(id);
+        return true;
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public List<Student> getAllStudent() {
         return studentRepository.findAll();
     }
 
+    @Override
+    @Transactional
     public boolean updateStudent(int id, String email) {
-        boolean status = studentRepository.findById(id).isPresent();
+        Student student = studentRepository.findById((long) id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
 
-        if(status) {
-            Student student = studentRepository.findById(id).get();
-            student.setEmail(email);
-            studentRepository.save(student);
-            System.out.println("Student updated successfully");
-            return true;
-        }else {
-            System.out.println("Student not found");
-            return false;
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email is required");
         }
+        String normalizedEmail = email.trim();
+        studentRepository.findByEmail(normalizedEmail)
+                .filter(existing -> !existing.getId().equals(student.getId()))
+                .ifPresent(existing -> {
+                    throw new DuplicateResourceException("Student email already exists: " + normalizedEmail);
+                });
 
+        student.setEmail(normalizedEmail);
+        studentRepository.save(student);
+        return true;
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public Optional<Student> getStudentById(long id) {
-        return studentRepository.findById((int)id);
+        return studentRepository.findById(id);
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public List<Student> getStudentByName(String name) {
-        List<Student> list = studentRepository.findByName(name);
-        return list;
+        return studentRepository.findByName(name);
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public Optional<Student> getStudentByEmail(String email) {
         return studentRepository.findByEmail(email);
     }
 
+    @Override
+    @Transactional(readOnly = true)
     public List<Student> getStudentsByClass(int classId) {
-        if(!classRoomRepository.existsById(classId)) {
-            throw new RuntimeException("Class room not found");
+        if (!classRoomRepository.existsById(classId)) {
+            throw new ResourceNotFoundException("ClassRoom not found with id: " + classId);
         }
         return studentRepository.findByClassRoom_Id(classId);
     }

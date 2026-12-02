@@ -12,4 +12,5 @@ public interface TeacherRepository extends JpaRepository<Teacher, Integer> {
     Optional<Teacher> findByEmail(String email);
     Optional<Teacher> findByPhone(String phone);
     List<Teacher> findBySubject(String subject);
+    boolean existsByEmail(String email);
 }

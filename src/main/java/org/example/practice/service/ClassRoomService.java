@@ -16,4 +16,5 @@ public interface ClassRoomService {
     List<ClassRoom> getClassRoomBySectionName(String sectionName);
     void assignClassTeacher(int classId, int teacherId);
     List<Student> getStudentsByClass(int classRoomId);
+    List<ClassRoom> getMyAssignedClassRooms();
 }

@@ -1,2 +1,1 @@
--- JWT Token issue --
-- openssl rand -base64 32 is not giving output
+-- JWT Token Done --

@@ -8,8 +8,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface StudentRepository extends JpaRepository<Student, Integer> {
+public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findByName(String name);
     Optional<Student> findByEmail(String email);
     List<Student> findByClassRoom_Id(int classRoomId);
+    List<Student> findByClassRoom_IdIn(List<Integer> classRoomIds);
+    boolean existsByEmail(String email);
+    boolean existsByIdAndClassRoom_Teacher_Id(Long studentId, int teacherId);
 }

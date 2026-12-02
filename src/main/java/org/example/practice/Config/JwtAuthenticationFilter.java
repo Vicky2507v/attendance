@@ -82,6 +82,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
         } catch (io.jsonwebtoken.JwtException |
+                 IllegalArgumentException |
                  org.springframework.security.core.userdetails.UsernameNotFoundException ex) {
 
             SecurityContextHolder.clearContext();

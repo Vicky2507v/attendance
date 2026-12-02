@@ -1,4 +1,8 @@
 $kind: http-request
 url: http://localhost:8888/api/getTeacherById/2
 method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_07tm}}"
 order: 11000

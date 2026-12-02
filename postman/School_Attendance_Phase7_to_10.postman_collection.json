@@ -1,0 +1,345 @@
+{
+  "info": {
+    "name": "School Attendance Management System (Phases 7-10)",
+    "description": "Complete Postman collection for RBAC, Profile Linking, Invitations, Advanced Attendance, Reports, and Validation/Error Handling on http://localhost:8888.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8888" },
+    { "key": "adminToken", "value": "" },
+    { "key": "teacherToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "invitationCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Registration (Public)",
+      "item": [
+        {
+          "name": "Login (Admin / Teacher / Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@school.edu\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Register Student (Verified Invitation)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"martin@yopmail.com\",\n  \"password\": \"Martin@123\",\n  \"role\": \"STUDENT\",\n  \"studentId\": 17,\n  \"invitationCode\": \"{{invitationCode}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Register Teacher (Verified Invitation)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"david@yopmail.com\",\n  \"password\": \"David@123\",\n  \"role\": \"TEACHER\",\n  \"teacherId\": 3,\n  \"invitationCode\": \"{{invitationCode}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Register ADMIN (Expected 403 Forbidden)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"attacker@school.edu\",\n  \"password\": \"Attack@123\",\n  \"role\": \"ADMIN\",\n  \"invitationCode\": \"none\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Admin Management (ADMIN)",
+      "item": [
+        {
+          "name": "Create Admin User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin2@school.edu\",\n  \"password\": \"Admin2@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/users/admin"
+          }
+        },
+        {
+          "name": "Generate Student Invitation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"STUDENT\",\n  \"studentId\": 17,\n  \"expiresInHours\": 72\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/invitations"
+          }
+        },
+        {
+          "name": "Generate Teacher Invitation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"TEACHER\",\n  \"teacherId\": 3,\n  \"expiresInHours\": 72\n}"
+            },
+            "url": "{{baseUrl}}/api/admin/invitations"
+          }
+        },
+        {
+          "name": "Link Existing User to Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/users/1/link-student/11"
+          }
+        },
+        {
+          "name": "Link Existing User to Teacher",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/users/2/link-teacher/1"
+          }
+        },
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Profile APIs (Authenticated)",
+      "item": [
+        {
+          "name": "Get My Account Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/profile/me"
+          }
+        },
+        {
+          "name": "Get My Student Profile (STUDENT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/profile/me/student"
+          }
+        },
+        {
+          "name": "Get My Teacher Profile (TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/profile/me/teacher"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Student, Teacher & Classroom APIs",
+      "item": [
+        {
+          "name": "Add Student (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Grace Hopper\",\n  \"email\": \"grace@school.edu\",\n  \"password\": \"Grace@1234\",\n  \"classRoomId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/addStudent"
+          }
+        },
+        {
+          "name": "Get All Students (ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/getAllStudent"
+          }
+        },
+        {
+          "name": "Get Student By ID (ADMIN / Assigned TEACHER / Self STUDENT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/getStudentById/11"
+          }
+        },
+        {
+          "name": "Add Teacher (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marie Curie\",\n  \"email\": \"marie@school.edu\",\n  \"phone\": \"9988776655\",\n  \"subject\": \"Chemistry\",\n  \"experience\": 10\n}"
+            },
+            "url": "{{baseUrl}}/api/addTeacher"
+          }
+        },
+        {
+          "name": "Create Classroom (ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"className\": \"12\",\n  \"sectionName\": \"A\",\n  \"teacherId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/createClass"
+          }
+        },
+        {
+          "name": "Get My Assigned Classrooms (TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/classes/my"
+          }
+        },
+        {
+          "name": "Get Students By Class (ADMIN / Assigned TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/classes:/1/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Attendance & Reports",
+      "item": [
+        {
+          "name": "Mark Attendance (TEACHER / ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{teacherToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 11,\n  \"attendanceDate\": \"2026-12-02\",\n  \"status\": \"PRESENT\"\n}"
+            },
+            "url": "{{baseUrl}}/api/attendance/mark"
+          }
+        },
+        {
+          "name": "Update Attendance (TEACHER / ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{teacherToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ABSENT\"\n}"
+            },
+            "url": "{{baseUrl}}/api/attendance/update/13"
+          }
+        },
+        {
+          "name": "Get Attendance By Class (ADMIN / Assigned TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/attendance/class/1"
+          }
+        },
+        {
+          "name": "Delete Attendance (ADMIN only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/attendance/13"
+          }
+        },
+        {
+          "name": "Daily Attendance Summary (ADMIN / TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/reports/attendance/daily?date=2026-12-02"
+          }
+        },
+        {
+          "name": "Monthly Attendance Summary (ADMIN / TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/reports/attendance/monthly?year=2026&month=12"
+          }
+        },
+        {
+          "name": "Class Monthly Summary (ADMIN / Assigned TEACHER)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": "{{baseUrl}}/api/reports/attendance/class/1/summary?year=2026&month=12"
+          }
+        },
+        {
+          "name": "My Attendance Percentage (STUDENT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/reports/attendance/me/percentage"
+          }
+        },
+        {
+          "name": "My Monthly Attendance Report (STUDENT)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/reports/attendance/me/monthly?year=2026&month=12"
+          }
+        }
+      ]
+    }
+  ]
+}

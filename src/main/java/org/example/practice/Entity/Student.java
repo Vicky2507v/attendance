@@ -1,5 +1,6 @@
 package org.example.practice.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,6 +15,7 @@ public class Student {
     private String name;
     @Column
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column
     private String password;
     @ManyToOne
