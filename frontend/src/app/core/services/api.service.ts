@@ -1,9 +1,16 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { API_BASE_URL } from '../config/api.config';
 
 export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LATE' | 'EXCUSED';
+
+export interface AttendanceMarkPayload {
+  studentId: number;
+  teacherId?: number | null;
+  attendanceDate: string;
+  status: AttendanceStatus;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -11,73 +18,65 @@ export class ApiService {
 
   // Profile
   getProfile(): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/profile`);
+    return this.http.get(`${API_BASE_URL}/profile/me`);
   }
 
   // Classes
   getClasses(): Observable<any[]> {
-    return this.http.get<any[]>(`${API_BASE_URL}/classes`);
+    return this.http.get<any[]>(`${API_BASE_URL}/getAllClassRoom`);
   }
-  createClass(data: any): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/classes`, data);
-  }
-  updateClass(id: number | string, data: any): Observable<any> {
-    return this.http.put(`${API_BASE_URL}/classes/${id}`, data);
+  createClass(data: { className: string; sectionName?: string; teacherId?: number | null }): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/createClass`, data);
   }
   deleteClass(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/classes/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteClass/${id}`);
   }
 
   // Students
   getStudents(): Observable<any[]> {
-    return this.http.get<any[]>(`${API_BASE_URL}/students`);
+    return this.http.get<any[]>(`${API_BASE_URL}/getAllStudent`);
   }
-  createStudent(data: any): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/students`, data);
-  }
-  updateStudent(id: number | string, data: any): Observable<any> {
-    return this.http.put(`${API_BASE_URL}/students/${id}`, data);
+  createStudent(data: { name: string; email: string; password: string; classRoomId?: number | null }): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/addStudent`, data);
   }
   deleteStudent(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/students/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteStudent/${id}`);
   }
 
   // Teachers
   getTeachers(): Observable<any[]> {
-    return this.http.get<any[]>(`${API_BASE_URL}/teachers`);
+    return this.http.get<any[]>(`${API_BASE_URL}/getAllTeacher`);
   }
-  createTeacher(data: any): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/teachers`, data);
-  }
-  updateTeacher(id: number | string, data: any): Observable<any> {
-    return this.http.put(`${API_BASE_URL}/teachers/${id}`, data);
+  createTeacher(data: { name: string; email: string; phone?: string; subject?: string; experience?: number | null }): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/addTeacher`, data);
   }
   deleteTeacher(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/teachers/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteTeacher/${id}`);
   }
 
   // Attendance
-  getAttendance(params?: { classId?: string | number; date?: string }): Observable<any[]> {
-    let httpParams = new HttpParams();
-    if (params?.classId) httpParams = httpParams.set('classId', String(params.classId));
-    if (params?.date) httpParams = httpParams.set('date', params.date);
-    return this.http.get<any[]>(`${API_BASE_URL}/attendance`, { params: httpParams });
+  getAttendanceByDate(date: string): Observable<any[]> {
+    const params = new HttpParams().set('date', date);
+    return this.http.get<any[]>(`${API_BASE_URL}/attendance/date`, { params });
   }
-  markAttendance(payload: any): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/attendance`, payload);
+  markAttendanceBatch(records: AttendanceMarkPayload[]): Observable<any[]> {
+    return forkJoin(records.map((r) => this.http.post(`${API_BASE_URL}/attendance/mark`, r)));
   }
 
   // Reports
-  getReports(params?: { classId?: string | number; startDate?: string; endDate?: string }): Observable<any> {
-    let httpParams = new HttpParams();
-    if (params?.classId) httpParams = httpParams.set('classId', String(params.classId));
-    if (params?.startDate) httpParams = httpParams.set('startDate', params.startDate);
-    if (params?.endDate) httpParams = httpParams.set('endDate', params.endDate);
-    return this.http.get(`${API_BASE_URL}/attendance/report`, { params: httpParams });
+  getDailyReport(date: string): Observable<any> {
+    const params = new HttpParams().set('date', date);
+    return this.http.get(`${API_BASE_URL}/reports/attendance/daily`, { params });
+  }
+  getClassSummaryReport(classRoomId: string | number): Observable<any> {
+    return this.http.get(`${API_BASE_URL}/reports/attendance/class/${classRoomId}/summary`);
   }
 
   // Admin
   getAdminUsers(): Observable<any[]> {
     return this.http.get<any[]>(`${API_BASE_URL}/admin/users`);
+  }
+  createInvitation(payload: { role: string; studentId?: number | null; teacherId?: number | null; expiresInHours?: number }): Observable<any> {
+    return this.http.post(`${API_BASE_URL}/admin/invitations`, payload);
   }
 }

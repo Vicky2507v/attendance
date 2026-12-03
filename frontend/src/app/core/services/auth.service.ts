@@ -11,10 +11,12 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
-  name?: string;
   email: string;
   password: string;
-  role?: string;
+  role: 'ADMIN' | 'TEACHER' | 'STUDENT';
+  invitationCode: string;
+  studentId?: number | null;
+  teacherId?: number | null;
 }
 
 export interface AuthResponse {

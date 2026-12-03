@@ -21,32 +21,27 @@ import { ToastService } from '../../core/services/toast.service';
             {{ isRegister() ? 'Create an account' : 'Sign in to AttendFlow' }}
           </h1>
           <p class="text-sm text-[var(--muted-foreground)]">
-            {{ isRegister() ? 'Register to access the attendance portal' : 'Enter your credentials to continue' }}
+            {{ isRegister() ? 'Register with your invitation code' : 'Enter your credentials to continue' }}
           </p>
         </div>
 
         @if (errorMsg()) {
-          <div class="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
-            <lucide-icon [img]="AlertCircleIcon" class="w-4 h-4 shrink-0"></lucide-icon>
-            <span>{{ errorMsg() }}</span>
+          <div class="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600 dark:text-red-400 space-y-1">
+            <div class="flex items-center gap-2 font-medium">
+              <lucide-icon [img]="AlertCircleIcon" class="w-4 h-4 shrink-0"></lucide-icon>
+              <span>{{ errorMsg() }}</span>
+            </div>
+            @if (fieldErrorList().length) {
+              <ul class="list-disc list-inside text-xs space-y-0.5 pl-1">
+                @for (fe of fieldErrorList(); track fe) {
+                  <li>{{ fe }}</li>
+                }
+              </ul>
+            }
           </div>
         }
 
         <form (ngSubmit)="onSubmit()" class="space-y-4">
-          @if (isRegister()) {
-            <div class="space-y-1.5">
-              <label class="text-sm font-medium">Full Name</label>
-              <input
-                type="text"
-                [(ngModel)]="name"
-                name="name"
-                required
-                placeholder="Jane Doe"
-                class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
-              />
-            </div>
-          }
-
           <div class="space-y-1.5">
             <label class="text-sm font-medium">Email</label>
             <input
@@ -66,10 +61,72 @@ import { ToastService } from '../../core/services/toast.service';
               [(ngModel)]="password"
               name="password"
               required
+              [minlength]="isRegister() ? 8 : 1"
               placeholder="••••••••"
               class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600"
             />
+            @if (isRegister()) {
+              <p class="text-[11px] text-[var(--muted-foreground)]">Must be at least 8 characters.</p>
+            }
           </div>
+
+          @if (isRegister()) {
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="text-sm font-medium">Role</label>
+                <select
+                  [(ngModel)]="role"
+                  name="role"
+                  required
+                  class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                >
+                  <option value="STUDENT">STUDENT</option>
+                  <option value="TEACHER">TEACHER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-sm font-medium">Invitation Code</label>
+                <input
+                  type="text"
+                  [(ngModel)]="invitationCode"
+                  name="invitationCode"
+                  required
+                  placeholder="INV-XXXX"
+                  class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                />
+              </div>
+            </div>
+
+            @if (role === 'STUDENT') {
+              <div class="space-y-1.5">
+                <label class="text-sm font-medium">Student ID (optional)</label>
+                <input
+                  type="number"
+                  [(ngModel)]="studentId"
+                  name="studentId"
+                  min="1"
+                  placeholder="e.g. 1"
+                  class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm font-mono"
+                />
+              </div>
+            }
+
+            @if (role === 'TEACHER') {
+              <div class="space-y-1.5">
+                <label class="text-sm font-medium">Teacher ID (optional)</label>
+                <input
+                  type="number"
+                  [(ngModel)]="teacherId"
+                  name="teacherId"
+                  min="1"
+                  placeholder="e.g. 1"
+                  class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm font-mono"
+                />
+              </div>
+            }
+          }
 
           <button
             type="submit"
@@ -87,7 +144,7 @@ import { ToastService } from '../../core/services/toast.service';
           {{ isRegister() ? 'Already have an account?' : "Don't have an account?" }}
           <button
             type="button"
-            (click)="isRegister.set(!isRegister()); errorMsg.set(null)"
+            (click)="isRegister.set(!isRegister()); errorMsg.set(null); fieldErrorList.set([])"
             class="text-blue-600 hover:underline font-medium ml-1 cursor-pointer"
           >
             {{ isRegister() ? 'Sign in' : 'Register' }}
@@ -109,17 +166,29 @@ export class LoginComponent {
   readonly isRegister = signal(false);
   readonly loading = signal(false);
   readonly errorMsg = signal<string | null>(null);
+  readonly fieldErrorList = signal<string[]>([]);
 
-  name = '';
   email = '';
   password = '';
+  role: 'ADMIN' | 'TEACHER' | 'STUDENT' = 'STUDENT';
+  invitationCode = '';
+  studentId: number | null = null;
+  teacherId: number | null = null;
 
   onSubmit(): void {
     this.errorMsg.set(null);
+    this.fieldErrorList.set([]);
     this.loading.set(true);
 
     const req$ = this.isRegister()
-      ? this.auth.register({ name: this.name, email: this.email, password: this.password })
+      ? this.auth.register({
+          email: this.email,
+          password: this.password,
+          role: this.role,
+          invitationCode: this.invitationCode,
+          studentId: this.role === 'STUDENT' && this.studentId ? Number(this.studentId) : null,
+          teacherId: this.role === 'TEACHER' && this.teacherId ? Number(this.teacherId) : null,
+        })
       : this.auth.login({ email: this.email, password: this.password });
 
     req$.subscribe({
@@ -130,7 +199,11 @@ export class LoginComponent {
       },
       error: (err) => {
         this.loading.set(false);
-        this.errorMsg.set(err?.error?.message || 'Authentication failed. Please check your credentials.');
+        const body = err?.error;
+        this.errorMsg.set(body?.message || 'Authentication failed. Please check your credentials.');
+        if (body?.fieldErrors && typeof body.fieldErrors === 'object') {
+          this.fieldErrorList.set(Object.entries(body.fieldErrors).map(([k, v]) => `${k}: ${v}`));
+        }
       },
     });
   }

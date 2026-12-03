@@ -2,7 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LucideAngularModule, CheckCheck, Save, Search } from 'lucide-angular';
-import { ApiService, AttendanceStatus } from '../../core/services/api.service';
+import { ApiService, AttendanceMarkPayload, AttendanceStatus } from '../../core/services/api.service';
 import { ToastService } from '../../core/services/toast.service';
 
 @Component({
@@ -48,7 +48,7 @@ import { ToastService } from '../../core/services/toast.service';
           >
             <option value="">All Classes</option>
             @for (c of classes(); track c.id) {
-              <option [value]="c.id">{{ c.name || c.className || ('Class #' + c.id) }}</option>
+              <option [value]="c.id">{{ c.className || c.name || ('Class #' + c.id) }} {{ c.sectionName ? '(' + c.sectionName + ')' : '' }}</option>
             }
           </select>
         </div>
@@ -94,7 +94,7 @@ import { ToastService } from '../../core/services/toast.service';
                 <tr class="hover:bg-[var(--muted)]/30 transition-colors">
                   <td class="px-4 py-3 font-mono text-xs text-[var(--muted-foreground)]">#{{ student.id }}</td>
                   <td class="px-4 py-3 font-medium">
-                    {{ student.name || student.fullName || student.email || ('Student ' + student.id) }}
+                    {{ student.name || student.email || ('Student ' + student.id) }}
                   </td>
                   <td class="px-4 py-3">
                     <div class="flex items-center justify-end gap-1.5 flex-wrap">
@@ -146,10 +146,13 @@ export class MarkAttendanceComponent implements OnInit {
 
   readonly filteredStudents = computed(() => {
     const q = this.searchTerm().trim().toLowerCase();
-    if (!q) return this.students();
-    return this.students().filter((s) =>
-      JSON.stringify(s).toLowerCase().includes(q)
-    );
+    return this.students().filter((s) => {
+      if (this.selectedClassId && String(s.classRoom?.id ?? s.classRoomId ?? '') !== String(this.selectedClassId)) {
+        return false;
+      }
+      if (!q) return true;
+      return JSON.stringify(s).toLowerCase().includes(q);
+    });
   });
 
   ngOnInit(): void {
@@ -176,31 +179,35 @@ export class MarkAttendanceComponent implements OnInit {
   }
 
   markAllPresent(): void {
-    const nextMap: Record<string, AttendanceStatus> = {};
-    for (const s of this.students()) {
+    const nextMap: Record<string, AttendanceStatus> = { ...this.statusMap() };
+    for (const s of this.filteredStudents()) {
       nextMap[String(s.id)] = 'PRESENT';
     }
     this.statusMap.set(nextMap);
-    this.toast.show('All students marked Present');
+    this.toast.show('Marked visible students Present');
   }
 
   saveAttendance(): void {
+    const list = this.filteredStudents();
+    if (!list.length) {
+      this.toast.show('No students to mark');
+      return;
+    }
     this.saving.set(true);
-    const records = this.students().map((s) => ({
-      studentId: s.id,
-      classId: this.selectedClassId || null,
-      date: this.selectedDate,
+    const records: AttendanceMarkPayload[] = list.map((s) => ({
+      studentId: Number(s.id),
+      attendanceDate: this.selectedDate,
       status: this.statusMap()[String(s.id)] || 'PRESENT',
     }));
 
-    this.api.markAttendance({ date: this.selectedDate, classId: this.selectedClassId || null, records }).subscribe({
+    this.api.markAttendanceBatch(records).subscribe({
       next: () => {
         this.saving.set(false);
         this.toast.success('Attendance saved', `Recorded for ${records.length} students`);
       },
       error: (err) => {
         this.saving.set(false);
-        this.toast.error('Failed to save attendance', err?.error?.message || 'Check backend connection');
+        this.toast.error('Failed to save attendance', err?.error?.message || 'Check permissions or backend');
       },
     });
   }

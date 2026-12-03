@@ -55,8 +55,10 @@ type EntityType = 'classes' | 'students' | 'teachers';
               @for (item of filteredItems(); track item.id) {
                 <tr class="hover:bg-[var(--muted)]/30">
                   <td class="px-4 py-3 font-mono text-xs text-[var(--muted-foreground)]">#{{ item.id }}</td>
-                  <td class="px-4 py-3 font-medium">{{ item.name || item.fullName || item.className || '—' }}</td>
-                  <td class="px-4 py-3 text-[var(--muted-foreground)]">{{ item.email || item.department || item.section || '—' }}</td>
+                  <td class="px-4 py-3 font-medium">{{ item.className || item.name || item.fullName || '—' }}</td>
+                  <td class="px-4 py-3 text-[var(--muted-foreground)]">
+                    {{ item.sectionName || item.email || item.subject || '—' }}
+                  </td>
                   <td class="px-4 py-3 text-right">
                     <button
                       type="button"
@@ -92,7 +94,7 @@ type EntityType = 'classes' | 'students' | 'teachers';
             </div>
             <form (ngSubmit)="createItem()" class="space-y-4">
               <div class="space-y-1.5">
-                <label class="text-sm font-medium">Name</label>
+                <label class="text-sm font-medium">{{ entityType() === 'classes' ? 'Class Name' : 'Full Name' }}</label>
                 <input
                   type="text"
                   [(ngModel)]="newName"
@@ -101,17 +103,71 @@ type EntityType = 'classes' | 'students' | 'teachers';
                   class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
                 />
               </div>
-              @if (entityType() !== 'classes') {
+
+              @if (entityType() === 'classes') {
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium">Section Name</label>
+                  <input
+                    type="text"
+                    [(ngModel)]="newSection"
+                    name="newSection"
+                    required
+                    placeholder="e.g. A"
+                    class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
+                  />
+                </div>
+              } @else {
                 <div class="space-y-1.5">
                   <label class="text-sm font-medium">Email</label>
                   <input
                     type="email"
-                    [(ngModel)]="newDetail"
-                    name="newDetail"
+                    [(ngModel)]="newEmail"
+                    name="newEmail"
+                    required
                     class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
                   />
                 </div>
               }
+
+              @if (entityType() === 'students') {
+                <div class="space-y-1.5">
+                  <label class="text-sm font-medium">Password</label>
+                  <input
+                    type="password"
+                    [(ngModel)]="newPassword"
+                    name="newPassword"
+                    required
+                    minlength="8"
+                    class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
+                  />
+                </div>
+              }
+
+              @if (entityType() === 'teachers') {
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="space-y-1.5">
+                    <label class="text-sm font-medium">Phone</label>
+                    <input
+                      type="text"
+                      [(ngModel)]="newPhone"
+                      name="newPhone"
+                      required
+                      class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
+                    />
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="text-sm font-medium">Subject</label>
+                    <input
+                      type="text"
+                      [(ngModel)]="newSubject"
+                      name="newSubject"
+                      required
+                      class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm"
+                    />
+                  </div>
+                </div>
+              }
+
               <div class="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
@@ -150,7 +206,11 @@ export class DirectoryComponent implements OnInit {
   readonly modalOpen = signal(false);
 
   newName = '';
-  newDetail = '';
+  newSection = 'A';
+  newEmail = '';
+  newPassword = '';
+  newPhone = '';
+  newSubject = '';
 
   readonly singularLabel = computed(() => {
     const t = this.entityType();
@@ -184,20 +244,32 @@ export class DirectoryComponent implements OnInit {
 
   createItem(): void {
     const type = this.entityType();
-    const payload = type === 'classes' ? { name: this.newName } : { name: this.newName, email: this.newDetail };
     const obs$ =
       type === 'classes'
-        ? this.api.createClass(payload)
+        ? this.api.createClass({ className: this.newName, sectionName: this.newSection })
         : type === 'teachers'
-          ? this.api.createTeacher(payload)
-          : this.api.createStudent(payload);
+          ? this.api.createTeacher({
+              name: this.newName,
+              email: this.newEmail,
+              phone: this.newPhone,
+              subject: this.newSubject,
+              experience: 1,
+            })
+          : this.api.createStudent({
+              name: this.newName,
+              email: this.newEmail,
+              password: this.newPassword,
+            });
 
     obs$.subscribe({
       next: () => {
         this.toast.success(`${this.singularLabel()} created`);
         this.modalOpen.set(false);
         this.newName = '';
-        this.newDetail = '';
+        this.newEmail = '';
+        this.newPassword = '';
+        this.newPhone = '';
+        this.newSubject = '';
         this.loadItems();
       },
       error: (err) => this.toast.error('Create failed', err?.error?.message || 'Check input'),

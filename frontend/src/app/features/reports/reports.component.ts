@@ -14,7 +14,7 @@ import { ToastService } from '../../core/services/toast.service';
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl font-semibold tracking-tight">Attendance Reports</h1>
-          <p class="text-sm text-[var(--muted-foreground)]">Review attendance summaries and export CSV</p>
+          <p class="text-sm text-[var(--muted-foreground)]">Review daily & class attendance summaries and export CSV</p>
         </div>
         <button
           type="button"
@@ -27,26 +27,22 @@ import { ToastService } from '../../core/services/toast.service';
       </div>
 
       <!-- Filters -->
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
         <div class="space-y-1">
-          <label class="text-xs font-medium text-[var(--muted-foreground)]">Class</label>
+          <label class="text-xs font-medium text-[var(--muted-foreground)]">Class (optional)</label>
           <select
             [(ngModel)]="classId"
             class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm"
           >
-            <option value="">All Classes</option>
+            <option value="">All Classes (Daily Report)</option>
             @for (c of classes(); track c.id) {
-              <option [value]="c.id">{{ c.name || c.className || ('Class #' + c.id) }}</option>
+              <option [value]="c.id">{{ c.className || c.name || ('Class #' + c.id) }}</option>
             }
           </select>
         </div>
         <div class="space-y-1">
-          <label class="text-xs font-medium text-[var(--muted-foreground)]">Start Date</label>
-          <input type="date" [(ngModel)]="startDate" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-mono" />
-        </div>
-        <div class="space-y-1">
-          <label class="text-xs font-medium text-[var(--muted-foreground)]">End Date</label>
-          <input type="date" [(ngModel)]="endDate" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-mono" />
+          <label class="text-xs font-medium text-[var(--muted-foreground)]">Date</label>
+          <input type="date" [(ngModel)]="reportDate" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-mono" />
         </div>
         <button
           type="button"
@@ -64,7 +60,7 @@ import { ToastService } from '../../core/services/toast.service';
           <table class="w-full text-sm text-left">
             <thead class="bg-[var(--muted)]/60 text-xs uppercase tracking-wider text-[var(--muted-foreground)] border-b border-[var(--border)]">
               <tr>
-                <th class="px-4 py-3 font-medium">Student</th>
+                <th class="px-4 py-3 font-medium">Student / Metric</th>
                 <th class="px-4 py-3 font-medium">Present</th>
                 <th class="px-4 py-3 font-medium">Absent</th>
                 <th class="px-4 py-3 font-medium">Late</th>
@@ -74,9 +70,9 @@ import { ToastService } from '../../core/services/toast.service';
             <tbody class="divide-y divide-[var(--border)]">
               @for (row of rows(); track $index) {
                 <tr class="hover:bg-[var(--muted)]/30">
-                  <td class="px-4 py-3 font-medium">{{ row.studentName || row.name || ('Record #' + ($index + 1)) }}</td>
-                  <td class="px-4 py-3 font-mono text-emerald-600">{{ row.presentCount ?? 0 }}</td>
-                  <td class="px-4 py-3 font-mono text-red-600">{{ row.absentCount ?? 0 }}</td>
+                  <td class="px-4 py-3 font-medium">{{ row.studentName || row.className || row.name || ('Record #' + ($index + 1)) }}</td>
+                  <td class="px-4 py-3 font-mono text-emerald-600">{{ row.presentCount ?? row.presentDays ?? 0 }}</td>
+                  <td class="px-4 py-3 font-mono text-red-600">{{ row.absentCount ?? row.absentDays ?? 0 }}</td>
                   <td class="px-4 py-3 font-mono text-amber-600">{{ row.lateCount ?? 0 }}</td>
                   <td class="px-4 py-3 font-mono text-right font-semibold">{{ row.attendancePercentage ?? 0 }}%</td>
                 </tr>
@@ -105,8 +101,7 @@ export class ReportsComponent implements OnInit {
   readonly rows = signal<any[]>([]);
 
   classId = '';
-  startDate = '';
-  endDate = '';
+  reportDate = new Date().toISOString().slice(0, 10);
 
   ngOnInit(): void {
     this.api.getClasses().subscribe({ next: (d) => this.classes.set(d || []), error: () => {} });
@@ -114,8 +109,22 @@ export class ReportsComponent implements OnInit {
   }
 
   loadReports(): void {
-    this.api.getReports({ classId: this.classId, startDate: this.startDate, endDate: this.endDate }).subscribe({
-      next: (data) => this.rows.set(Array.isArray(data) ? data : data?.records || []),
+    const obs$ = this.classId
+      ? this.api.getClassSummaryReport(this.classId)
+      : this.api.getDailyReport(this.reportDate);
+
+    obs$.subscribe({
+      next: (data) => {
+        if (Array.isArray(data)) {
+          this.rows.set(data);
+        } else if (data && Array.isArray(data.records)) {
+          this.rows.set(data.records);
+        } else if (data) {
+          this.rows.set([data]);
+        } else {
+          this.rows.set([]);
+        }
+      },
       error: () => this.rows.set([]),
     });
   }
@@ -126,14 +135,14 @@ export class ReportsComponent implements OnInit {
       this.toast.show('Nothing to export');
       return;
     }
-    const headers = ['Student', 'Present', 'Absent', 'Late', 'Rate'];
+    const headers = ['Name', 'Present', 'Absent', 'Late', 'Rate'];
     const lines = [
       headers.join(','),
       ...data.map((r) =>
         [
-          `"${r.studentName || r.name || ''}"`,
-          r.presentCount ?? 0,
-          r.absentCount ?? 0,
+          `"${r.studentName || r.className || r.name || ''}"`,
+          r.presentCount ?? r.presentDays ?? 0,
+          r.absentCount ?? r.absentDays ?? 0,
           r.lateCount ?? 0,
           `${r.attendancePercentage ?? 0}%`,
         ].join(',')
@@ -143,7 +152,7 @@ export class ReportsComponent implements OnInit {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `attendance-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `attendance-report-${this.reportDate}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
