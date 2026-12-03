@@ -1,12 +1,14 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, ShieldCheck } from 'lucide-angular';
+import { FormsModule } from '@angular/forms';
+import { LucideAngularModule, KeyRound, ShieldCheck } from 'lucide-angular';
 import { ApiService } from '../../core/services/api.service';
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="space-y-6">
       <div class="flex items-center gap-3">
@@ -15,8 +17,68 @@ import { ApiService } from '../../core/services/api.service';
         </div>
         <div>
           <h1 class="text-2xl font-semibold tracking-tight">Admin Console</h1>
-          <p class="text-sm text-[var(--muted-foreground)]">System users and role assignments</p>
+          <p class="text-sm text-[var(--muted-foreground)]">Issue invitation codes and view system users</p>
         </div>
+      </div>
+
+      <!-- Generate Invitation Card -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex items-center gap-2 font-medium">
+          <lucide-icon [img]="KeyRoundIcon" class="w-4 h-4 text-blue-600"></lucide-icon>
+          <span>Generate Invitation Code</span>
+        </div>
+
+        <form (ngSubmit)="generateInvitation()" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">Role</label>
+            <select
+              [(ngModel)]="inviteRole"
+              name="inviteRole"
+              class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm"
+            >
+              <option value="STUDENT">STUDENT</option>
+              <option value="TEACHER">TEACHER</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">
+              {{ inviteRole === 'STUDENT' ? 'Student ID' : 'Teacher ID' }}
+            </label>
+            <input
+              type="number"
+              [(ngModel)]="targetId"
+              name="targetId"
+              required
+              min="1"
+              placeholder="e.g. 1"
+              class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm font-mono"
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]">Expires (hours)</label>
+            <input
+              type="number"
+              [(ngModel)]="expiresInHours"
+              name="expiresInHours"
+              min="1"
+              class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-transparent text-sm font-mono"
+            />
+          </div>
+          <button
+            type="submit"
+            class="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
+          >
+            Generate Code
+          </button>
+        </form>
+
+        @if (generatedInvite()) {
+          <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm space-y-1">
+            <p class="font-medium text-emerald-700 dark:text-emerald-400">Invitation Created</p>
+            <p class="font-mono text-xs">Code: {{ generatedInvite().invitationCode }}</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Email: {{ generatedInvite().email }} ({{ generatedInvite().role }})</p>
+          </div>
+        }
       </div>
 
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
@@ -52,10 +114,34 @@ import { ApiService } from '../../core/services/api.service';
 })
 export class AdminComponent implements OnInit {
   private readonly api = inject(ApiService);
+  private readonly toast = inject(ToastService);
+
   readonly users = signal<any[]>([]);
+  readonly generatedInvite = signal<any>(null);
   readonly ShieldCheckIcon = ShieldCheck;
+  readonly KeyRoundIcon = KeyRound;
+
+  inviteRole: 'STUDENT' | 'TEACHER' = 'STUDENT';
+  targetId: number | null = 1;
+  expiresInHours = 168;
 
   ngOnInit(): void {
     this.api.getAdminUsers().subscribe({ next: (d) => this.users.set(d || []), error: () => {} });
+  }
+
+  generateInvitation(): void {
+    if (!this.targetId) return;
+    const payload =
+      this.inviteRole === 'STUDENT'
+        ? { role: 'STUDENT', studentId: Number(this.targetId), expiresInHours: this.expiresInHours }
+        : { role: 'TEACHER', teacherId: Number(this.targetId), expiresInHours: this.expiresInHours };
+
+    this.api.createInvitation(payload).subscribe({
+      next: (res) => {
+        this.generatedInvite.set(res);
+        this.toast.success('Invitation generated', res.invitationCode);
+      },
+      error: (err) => this.toast.error('Failed', err?.error?.message || 'Check ID'),
+    });
   }
 }

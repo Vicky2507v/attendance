@@ -26,32 +26,41 @@ export class ApiService {
     return this.http.get<any[]>(`${API_BASE_URL}/getAllClassRoom`);
   }
   createClass(data: { className: string; sectionName?: string; teacherId?: number | null }): Observable<any> {
-    return this.http.post(`${API_BASE_URL}/createClass`, data);
+    return this.http.post(`${API_BASE_URL}/createClass`, data, { responseType: 'text' });
+  }
+  assignTeacherToClass(classId: number | string, teacherId: number | string): Observable<any> {
+    return this.http.put(`${API_BASE_URL}/classId:/${classId}/teacherId:/${teacherId}`, {}, { responseType: 'text' });
   }
   deleteClass(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/deleteClass/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteClass/${id}`, { responseType: 'text' });
   }
 
   // Students
   getStudents(): Observable<any[]> {
     return this.http.get<any[]>(`${API_BASE_URL}/getAllStudent`);
   }
-  createStudent(data: { name: string; email: string; password: string; classRoomId?: number | null }): Observable<any> {
+  createStudent(data: { name: string; email: string; password: string; classRoomId: number }): Observable<any> {
     return this.http.post(`${API_BASE_URL}/addStudent`, data);
   }
+  updateStudent(id: number | string, data: { email: string }): Observable<any> {
+    return this.http.put(`${API_BASE_URL}/updateStudent/${id}`, data);
+  }
   deleteStudent(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/deleteStudent/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteStudent/${id}`, { responseType: 'text' });
   }
 
   // Teachers
   getTeachers(): Observable<any[]> {
     return this.http.get<any[]>(`${API_BASE_URL}/getAllTeacher`);
   }
-  createTeacher(data: { name: string; email: string; phone?: string; subject?: string; experience?: number | null }): Observable<any> {
+  createTeacher(data: { name: string; email: string; phone: string; subject: string; experience: number }): Observable<any> {
     return this.http.post(`${API_BASE_URL}/addTeacher`, data);
   }
+  updateTeacher(id: number | string, data: { email: string }): Observable<any> {
+    return this.http.put(`${API_BASE_URL}/updateTeacher/${id}`, data);
+  }
   deleteTeacher(id: number | string): Observable<any> {
-    return this.http.delete(`${API_BASE_URL}/deleteTeacher/${id}`);
+    return this.http.delete(`${API_BASE_URL}/deleteTeacher/${id}`, { responseType: 'text' });
   }
 
   // Attendance
